@@ -112,6 +112,8 @@ app.put('/usuarios/:id', (req, res) =>{
             return res.status(500).json({error: 'Erro ao atuaizar usuario'});
         }
         if (this.changes > 0){
+            res.json({message: 'Usuário atualizado com sucesso'});
+        } else {
             res.status(404).json({error: 'Usuário não encontrado'});
         }
     });
